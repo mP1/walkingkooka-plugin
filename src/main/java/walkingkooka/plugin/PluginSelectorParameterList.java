@@ -80,14 +80,17 @@ final class PluginSelectorParameterList extends AbstractList<Object>
     @Override
     public PluginSelectorParameterList subList(final int from,
                                                final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            new PluginSelectorParameterList(
-                this.values.subList(
-                    from,
-                    to
-                ),
-                this.name
+        return (PluginSelectorParameterList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> new PluginSelectorParameterList(
+                    this.values.subList(
+                        from,
+                        to
+                    ),
+                    this.name
+                )
             );
     }
 
