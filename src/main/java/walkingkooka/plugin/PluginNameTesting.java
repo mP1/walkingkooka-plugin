@@ -22,10 +22,10 @@ import walkingkooka.naming.NameTesting2;
 import walkingkooka.net.HasUrlFragmentTesting;
 import walkingkooka.net.UrlFragment;
 import walkingkooka.text.CaseSensitivity;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 
 public interface PluginNameTesting<N extends PluginNameLike<N>> extends NameTesting2<N, N>,
-    JsonNodeMarshallerTesting<N>,
+    JsonNodeMarshallerTesting2<N>,
     HasUrlFragmentTesting {
 
     // Comparator ......................................................................................................

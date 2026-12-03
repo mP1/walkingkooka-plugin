@@ -25,7 +25,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -35,7 +35,7 @@ public final class PluginNameSetTest implements ImmutableSortedSetTesting<Plugin
     HasTextTesting,
     ParseStringTesting<PluginNameSet>,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting<PluginNameSet>,
+    JsonNodeMarshallerTesting2<PluginNameSet>,
     HasUrlFragmentTesting {
 
     private final static String PLUGIN_LABEL = PluginName.class.getSimpleName();
