@@ -466,6 +466,11 @@ public interface PluginAliasSetLikeTesting<N extends Name & Comparable<N>,
     }
 
     @Override
+    default Class<AS> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     default JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

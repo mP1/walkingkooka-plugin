@@ -103,6 +103,11 @@ public interface PluginNameTesting<N extends PluginNameLike<N>> extends NameTest
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
+    @Override
+    default Class<N> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
     // HasUrlFragment...................................................................................................
 
     @Test

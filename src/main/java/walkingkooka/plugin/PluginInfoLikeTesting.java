@@ -147,6 +147,11 @@ public interface PluginInfoLikeTesting<I extends PluginInfoLike<I, N>, N extends
     }
 
     @Override
+    default Class<I> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     default JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
