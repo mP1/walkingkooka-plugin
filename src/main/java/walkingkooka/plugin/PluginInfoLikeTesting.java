@@ -29,6 +29,7 @@ import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.test.ParseStringTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 import java.lang.reflect.Method;
@@ -39,8 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public interface PluginInfoLikeTesting<I extends PluginInfoLike<I, N>, N extends Name & Comparable<N>> extends ClassTesting2<I>,
     HashCodeEqualsDefinedTesting2<I>,
-    HateosResourceTesting2<I, N>,
-    JsonNodeMarshallerUnmarshallerTesting<I>,
+    HateosResourceTesting2<I, N, JsonNodeMarshallUnmarshallContext>,
+    JsonNodeMarshallerUnmarshallerTesting<I, JsonNodeMarshallUnmarshallContext>,
     ComparableTesting2<I>,
     HasAbsoluteUrlTesting,
     ParseStringTesting<I>,
@@ -143,6 +144,11 @@ public interface PluginInfoLikeTesting<I extends PluginInfoLike<I, N>, N extends
     @Override
     default I createJsonNodeMarshallingValue() {
         return this.createPluginInfoLike();
+    }
+
+    @Override
+    default JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HateosResource...................................................................................................

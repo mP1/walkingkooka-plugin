@@ -30,6 +30,7 @@ import walkingkooka.reflect.TypeNameTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -44,7 +45,7 @@ public interface PluginSelectorLikeTesting<S extends PluginSelectorLike<N>, N ex
     HashCodeEqualsDefinedTesting2<S>,
     ToStringTesting,
     ParseStringTesting<S>,
-    JsonNodeMarshallerUnmarshallerTesting<S>,
+    JsonNodeMarshallerUnmarshallerTesting<S, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<S>,
     TypeNameTesting<S> {
 

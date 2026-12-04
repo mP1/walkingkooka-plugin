@@ -24,6 +24,7 @@ import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 
 import java.util.stream.Collectors;
 
@@ -34,7 +35,7 @@ public interface PluginInfoSetLikeTesting<N extends Name & Comparable<N>,
     A extends PluginAliasLike<N, S, A>,
     AS extends PluginAliasSetLike<N, I, IS, S, A, AS>>
     extends ImmutableSetTesting<IS, I>,
-    HateosResourceSetTesting2<IS, I, N>,
+    HateosResourceSetTesting2<IS, I, N, JsonNodeMarshallUnmarshallContext>,
     ParseStringTesting<IS>,
     PublicClassTesting<IS>,
     HasTextTesting {
@@ -85,6 +86,11 @@ public interface PluginInfoSetLikeTesting<N extends Name & Comparable<N>,
     @Override
     default IS createJsonNodeMarshallingValue() {
         return this.createSet();
+    }
+
+    @Override
+    default JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // hasText..........................................................................................................
