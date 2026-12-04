@@ -19,14 +19,14 @@ package walkingkooka.plugin;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.naming.NameTesting2;
-import walkingkooka.reflect.ClassTesting2;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
-final public class PluginProviderNameTest implements ClassTesting2<PluginProviderName>,
+final public class PluginProviderNameTest implements PublicClassTesting<PluginProviderName>,
     NameTesting2<PluginProviderName, PluginProviderName>,
     JsonNodeMarshallerUnmarshallerTesting<PluginProviderName, JsonNodeMarshallUnmarshallContext> {
 
@@ -92,13 +92,6 @@ final public class PluginProviderNameTest implements ClassTesting2<PluginProvide
         return CONTROL + BYTE_NON_ASCII;
     }
 
-    // ClassTesting.....................................................................................................
-
-    @Override
-    public Class<PluginProviderName> type() {
-        return PluginProviderName.class;
-    }
-
     // Json.............................................................................................................
 
     @Override
@@ -120,5 +113,12 @@ final public class PluginProviderNameTest implements ClassTesting2<PluginProvide
     @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
+    }
+
+    // Class............................................................................................................
+
+    @Override
+    public Class<PluginProviderName> type() {
+        return PluginProviderName.class;
     }
 }
