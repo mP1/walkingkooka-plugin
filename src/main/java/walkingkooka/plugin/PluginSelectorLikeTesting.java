@@ -368,6 +368,13 @@ public interface PluginSelectorLikeTesting<S extends PluginSelectorLike<N>, N ex
 
     N createName(final String name);
 
+    // json.............................................................................................................
+
+    @Override
+    default JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
+    }
+
     // TypeNameTesting..................................................................................................
 
     @Override
