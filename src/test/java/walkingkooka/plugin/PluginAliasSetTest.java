@@ -28,6 +28,10 @@ import walkingkooka.naming.StringName;
 import walkingkooka.net.Url;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.text.cursor.parser.ParserException;
+import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Optional;
 import java.util.Set;
@@ -1938,6 +1942,37 @@ public final class PluginAliasSetTest implements PluginAliasSetLikeTesting<Strin
                 TestPluginHelper.INSTANCE
             )
         );
+    }
+
+    // json.............................................................................................................
+
+    @Override
+    public TestPluginAliasSet unmarshall(final JsonNode jsonNode,
+                                         final JsonNodeUnmarshallContext context) {
+        return TestPluginAliasSet.parse(
+            jsonNode.stringOrFail()
+        );
+    }
+
+    static {
+        JsonNodeContext.register(
+            JsonNodeContext.computeTypeName(TestPluginAliasSet.class),
+            (final JsonNode jsonNode, final JsonNodeUnmarshallContext context) -> TestPluginAliasSet.parse(
+                jsonNode.stringOrFail()
+            ),
+            (final TestPluginAliasSet testPluginAliasSet, final JsonNodeMarshallContext context) -> JsonNode.string(testPluginAliasSet.text() ),
+            TestPluginAliasSet.class
+        );
+    }
+
+    @Override
+    public void testRegistered() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void testTypeNameAndRegisteredType() {
+        throw new UnsupportedOperationException();
     }
 
     // TreePrintable....................................................................................................
