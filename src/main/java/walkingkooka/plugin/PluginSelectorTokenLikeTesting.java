@@ -23,6 +23,7 @@ import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.MethodAttributes;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 
 import java.lang.reflect.Method;
@@ -35,7 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public interface PluginSelectorTokenLikeTesting<T extends PluginSelectorTokenLike<A>, A extends PluginSelectorTokenAlternativeLike> extends HasTextTesting,
     TreePrintableTesting,
     HashCodeEqualsDefinedTesting2<T>,
-    JsonNodeMarshallerUnmarshallerTesting<T> {
+    JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext> {
 
     /**
      * Verify that the public with(String, String, List) is public and static.
@@ -267,5 +268,10 @@ public interface PluginSelectorTokenLikeTesting<T extends PluginSelectorTokenLik
             LABEL,
             TEXT
         );
+    }
+
+    @Override
+    default JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 }

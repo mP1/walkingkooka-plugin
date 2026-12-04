@@ -25,6 +25,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -35,7 +36,7 @@ public final class PluginNameSetTest implements ImmutableSortedSetTesting<Plugin
     HasTextTesting,
     ParseStringTesting<PluginNameSet>,
     TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<PluginNameSet>,
+    JsonNodeMarshallerUnmarshallerTesting<PluginNameSet, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
     private final static String PLUGIN_LABEL = PluginName.class.getSimpleName();
@@ -261,6 +262,11 @@ public final class PluginNameSetTest implements ImmutableSortedSetTesting<Plugin
     @Override
     public PluginNameSet createJsonNodeMarshallingValue() {
         return this.createSet();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // HasUrlFragment...................................................................................................

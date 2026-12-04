@@ -22,12 +22,13 @@ import walkingkooka.naming.NameTesting2;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.text.CaseSensitivity;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 final public class PluginProviderNameTest implements ClassTesting2<PluginProviderName>,
     NameTesting2<PluginProviderName, PluginProviderName>,
-    JsonNodeMarshallerUnmarshallerTesting<PluginProviderName> {
+    JsonNodeMarshallerUnmarshallerTesting<PluginProviderName, JsonNodeMarshallUnmarshallContext> {
 
     // Comparator ......................................................................................................
 
@@ -109,5 +110,10 @@ final public class PluginProviderNameTest implements ClassTesting2<PluginProvide
     @Override
     public PluginProviderName createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 }
