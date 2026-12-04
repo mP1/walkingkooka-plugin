@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.reflect.ClassTesting2;
-import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
@@ -220,10 +219,5 @@ public final class PluginSelectorTokenTest implements PluginSelectorTokenLikeTes
     @Override
     public Class<PluginSelectorToken<PluginSelectorTokenAlternative>> type() {
         return Cast.to(PluginSelectorToken.class);
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PUBLIC;
     }
 }

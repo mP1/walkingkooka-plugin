@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.MethodAttributes;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
@@ -36,14 +37,15 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public interface PluginSelectorTokenLikeTesting<T extends PluginSelectorTokenLike<A>, A extends PluginSelectorTokenAlternativeLike> extends HasTextTesting,
     TreePrintableTesting,
     HashCodeEqualsDefinedTesting2<T>,
-    JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext> {
+    JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext>,
+    PublicClassTesting<T> {
 
     /**
      * Verify that the public with(String, String, List) is public and static.
      */
     @Test
     default void testPublicStaticWithMethodStringStringList() throws Exception {
-        final Class<T> type = this.type();
+        final Class<T> type = this.jsonNodeMarshallingValueType();
         final Method method = type.getMethod("with", String.class, String.class, List.class);
         this.checkEquals(
             JavaVisibility.PUBLIC,
@@ -268,6 +270,11 @@ public interface PluginSelectorTokenLikeTesting<T extends PluginSelectorTokenLik
             LABEL,
             TEXT
         );
+    }
+
+    @Override
+    default Class<T> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override

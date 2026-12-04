@@ -265,6 +265,11 @@ public final class PluginNameSetTest implements ImmutableSortedSetTesting<Plugin
     }
 
     @Override
+    public Class<PluginNameSet> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

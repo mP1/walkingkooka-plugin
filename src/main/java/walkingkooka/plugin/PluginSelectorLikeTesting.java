@@ -371,6 +371,11 @@ public interface PluginSelectorLikeTesting<S extends PluginSelectorLike<N>, N ex
     // json.............................................................................................................
 
     @Override
+    default Class<S> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     default JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }

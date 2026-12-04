@@ -113,6 +113,11 @@ final public class PluginProviderNameTest implements ClassTesting2<PluginProvide
     }
 
     @Override
+    public Class<PluginProviderName> jsonNodeMarshallingValueType() {
+        return PluginProviderName.class;
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
