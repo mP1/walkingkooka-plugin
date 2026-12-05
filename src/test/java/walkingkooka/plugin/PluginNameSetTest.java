@@ -25,9 +25,13 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -36,6 +40,8 @@ public final class PluginNameSetTest implements ImmutableSortedSetTesting<Plugin
     HasTextTesting,
     ParseStringTesting<PluginNameSet>,
     TreePrintableTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<PluginNameSet, JsonNodeMarshallContext>, PluginNameSet, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<PluginNameSet>,
     JsonNodeMarshallerUnmarshallerTesting<PluginNameSet, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
@@ -257,6 +263,11 @@ public final class PluginNameSetTest implements ImmutableSortedSetTesting<Plugin
             jsonNode,
             context
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<PluginNameSet, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final PluginNameSet pluginNameSet, final JsonNodeMarshallContext context) -> context.marshall(pluginNameSet);
     }
 
     @Override

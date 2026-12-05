@@ -24,8 +24,12 @@ import walkingkooka.reflect.MethodAttributes;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.lang.reflect.Method;
 import java.util.List;
@@ -37,6 +41,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public interface PluginSelectorTokenLikeTesting<T extends PluginSelectorTokenLike<A>, A extends PluginSelectorTokenAlternativeLike> extends HasTextTesting,
     TreePrintableTesting,
     HashCodeEqualsDefinedTesting2<T>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<T, JsonNodeMarshallContext>, T, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<T>,
     JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<T> {
 
@@ -262,6 +268,11 @@ public interface PluginSelectorTokenLikeTesting<T extends PluginSelectorTokenLik
                 this.createPluginSelectorTokenAlternativesLike(2)
             )
         );
+    }
+
+    @Override
+    default JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final T pluginSelectorTokenLike, final JsonNodeMarshallContext context) -> pluginSelectorTokenLike.marshall(context);
     }
 
     @Override
