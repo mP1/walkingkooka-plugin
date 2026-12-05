@@ -22,10 +22,16 @@ import walkingkooka.naming.NameTesting2;
 import walkingkooka.net.HasUrlFragmentTesting;
 import walkingkooka.net.UrlFragment;
 import walkingkooka.text.CaseSensitivity;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public interface PluginNameTesting<N extends PluginNameLike<N>> extends NameTesting2<N, N>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<N, JsonNodeMarshallContext>, N, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<N>,
     JsonNodeMarshallerUnmarshallerTesting<N, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 
@@ -92,6 +98,11 @@ public interface PluginNameTesting<N extends PluginNameLike<N>> extends NameTest
     }
 
     // Json.............................................................................................................
+
+    @Override
+    default JsonNodeMarshaller<N, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final N pluginName, final JsonNodeMarshallContext context) -> context.marshall(pluginName);
+    }
 
     @Override
     default N createJsonNodeMarshallingValue() {

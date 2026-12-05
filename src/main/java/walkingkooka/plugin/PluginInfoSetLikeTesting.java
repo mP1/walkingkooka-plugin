@@ -24,7 +24,11 @@ import walkingkooka.net.http.server.hateos.HateosResourceSetTesting2;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.HasTextTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.stream.Collectors;
 
@@ -36,6 +40,8 @@ public interface PluginInfoSetLikeTesting<N extends Name & Comparable<N>,
     AS extends PluginAliasSetLike<N, I, IS, S, A, AS>>
     extends ImmutableSetTesting<IS, I>,
     HateosResourceSetTesting2<IS, I, N, JsonNodeMarshallUnmarshallContext>,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<IS, JsonNodeMarshallContext>, IS, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<IS>,
     ParseStringTesting<IS>,
     PublicClassTesting<IS>,
     HasTextTesting {
@@ -84,8 +90,18 @@ public interface PluginInfoSetLikeTesting<N extends Name & Comparable<N>,
     // json.............................................................................................................
 
     @Override
+    default JsonNodeMarshaller<IS, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final IS pluginInfoSetLike, final JsonNodeMarshallContext context) -> context.marshall(pluginInfoSetLike);
+    }
+
+    @Override
     default IS createJsonNodeMarshallingValue() {
         return this.createSet();
+    }
+
+    @Override
+    default Class<IS> jsonNodeMarshallingValueType() {
+        return this.type();
     }
 
     @Override
