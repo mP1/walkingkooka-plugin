@@ -21,8 +21,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.EmptyTextException;
 import walkingkooka.InvalidCharacterException;
 import walkingkooka.reflect.ThrowableTesting;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -97,18 +97,17 @@ final public class PluginNameTest implements PluginNameTesting<PluginName>,
         );
     }
 
+    // Json.............................................................................................................
+
+    @Override
+    public JsonNodeUnmarshaller<PluginName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return PluginName::unmarshall;
+    }
+
     // Class............................................................................................................
 
     @Override
     public Class<PluginName> type() {
         return PluginName.class;
-    }
-
-    // Json.............................................................................................................
-
-    @Override
-    public PluginName unmarshall(final JsonNode from,
-                                 final JsonNodeUnmarshallContext context) {
-        return PluginName.unmarshall(from, context);
     }
 }

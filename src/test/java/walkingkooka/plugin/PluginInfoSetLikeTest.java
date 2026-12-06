@@ -21,8 +21,6 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.naming.Name;
 import walkingkooka.naming.StringName;
-import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Set;
 
@@ -708,17 +706,6 @@ public final class PluginInfoSetLikeTest implements PluginInfoSetLikeTesting<Str
     @Override
     public TestPluginInfoSet parseString(final String text) {
         return TestPluginInfoSet.parse(text);
-    }
-
-    // json.............................................................................................................
-
-    @Override
-    public TestPluginInfoSet unmarshall(final JsonNode json,
-                                        final JsonNodeUnmarshallContext context) {
-        return TestPluginInfoSet.unmarshall(
-            json,
-            context
-        );
     }
 
     // class............................................................................................................

@@ -233,6 +233,9 @@ public final class PluginNameSet extends AbstractSet<PluginName>
 
     static PluginNameSet unmarshall(final JsonNode node,
                                     final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(context, "context");
+
         return parse(
             node.stringOrFail()
         );

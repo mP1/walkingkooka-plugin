@@ -29,6 +29,8 @@ import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
+import java.util.Objects;
+
 /**
  * The {@link Name} of a component. Note component names are case-sensitive and must be lower-cased and kebab-case,
  * eg:
@@ -132,6 +134,9 @@ final public class PluginName implements PluginNameLike<PluginName> {
 
     static PluginName unmarshall(final JsonNode node,
                                  final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(context, "context");
+
         return with(
             PluginName.class.getSimpleName(),
             node.stringOrFail()

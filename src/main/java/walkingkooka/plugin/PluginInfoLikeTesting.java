@@ -29,11 +29,14 @@ import walkingkooka.net.http.server.hateos.HateosResourceTesting2;
 import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.test.ParseStringTesting;
+import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.lang.reflect.Method;
@@ -46,7 +49,7 @@ public interface PluginInfoLikeTesting<I extends PluginInfoLike<I, N>, N extends
     HashCodeEqualsDefinedTesting2<I>,
     HateosResourceTesting2<I, N, JsonNodeMarshallUnmarshallContext>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<I, JsonNodeMarshallContext>, I, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<I>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<I, JsonNodeUnmarshallContext>, I, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<I, JsonNodeMarshallUnmarshallContext>,
     ComparableTesting2<I>,
     HasAbsoluteUrlTesting,
@@ -150,6 +153,15 @@ public interface PluginInfoLikeTesting<I extends PluginInfoLike<I, N>, N extends
     @Override
     default JsonNodeMarshaller<I, JsonNodeMarshallContext> createJsonMarshaller() {
         return (final I pluginInfoLike, final JsonNodeMarshallContext context) -> context.marshall(pluginInfoLike);
+    }
+
+    @Override
+    default JsonNodeUnmarshaller<I, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return (final JsonNode jsonNode,
+                final JsonNodeUnmarshallContext context) -> context.unmarshall(
+            jsonNode,
+            this.jsonNodeMarshallingValueType()
+        );
     }
 
     @Override

@@ -27,6 +27,8 @@ import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
+import java.util.Objects;
+
 /**
  * The {@link Name} of a {@link PluginProvider}. Note names are case-sensitive.
  */
@@ -124,6 +126,9 @@ final public class PluginProviderName implements Name, Comparable<PluginProvider
 
     static PluginProviderName unmarshall(final JsonNode node,
                                          final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(context, "context");
+
         return with(node.stringOrFail());
     }
 

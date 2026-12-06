@@ -7,6 +7,7 @@ import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.List;
 
@@ -190,10 +191,10 @@ public final class PluginSelectorTokenTest implements PluginSelectorTokenLikeTes
     // json..............................................................................................................
 
     @Override
-    public PluginSelectorToken<PluginSelectorTokenAlternative> unmarshall(final JsonNode json,
-                                                                          final JsonNodeUnmarshallContext context) {
-        return PluginSelectorTokenLike.unmarshall(
-            json,
+    public JsonNodeUnmarshaller<PluginSelectorToken<PluginSelectorTokenAlternative>, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return (final JsonNode jsonNode,
+                final JsonNodeUnmarshallContext context) -> PluginSelectorTokenLike.unmarshall(
+            jsonNode,
             context,
             PluginSelectorToken::with,
             PluginSelectorTokenAlternative.class

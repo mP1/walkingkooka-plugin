@@ -29,6 +29,8 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.lang.reflect.Method;
@@ -42,7 +44,7 @@ public interface PluginSelectorTokenLikeTesting<T extends PluginSelectorTokenLik
     TreePrintableTesting,
     HashCodeEqualsDefinedTesting2<T>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<T, JsonNodeMarshallContext>, T, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<T>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<T, JsonNodeUnmarshallContext>, T, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<T, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<T> {
 
