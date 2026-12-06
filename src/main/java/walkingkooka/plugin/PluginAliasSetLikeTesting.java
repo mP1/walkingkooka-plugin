@@ -32,6 +32,8 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Collection;
@@ -52,7 +54,7 @@ public interface PluginAliasSetLikeTesting<N extends Name & Comparable<N>,
     extends ImmutableSortedSetTesting<AS, A>,
     HasTextTesting,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<AS, JsonNodeMarshallContext>, AS, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<AS>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<AS, JsonNodeUnmarshallContext>, AS, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<AS, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting,
     ParseStringTesting<AS>,

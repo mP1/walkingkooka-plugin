@@ -32,6 +32,7 @@ import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -1948,11 +1949,16 @@ public final class PluginAliasSetTest implements PluginAliasSetLikeTesting<Strin
     // json.............................................................................................................
 
     @Override
-    public TestPluginAliasSet unmarshall(final JsonNode jsonNode,
-                                         final JsonNodeUnmarshallContext context) {
-        return TestPluginAliasSet.parse(
-            jsonNode.stringOrFail()
-        );
+    public JsonNodeUnmarshaller<TestPluginAliasSet, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return (final JsonNode jsonNode,
+                final JsonNodeUnmarshallContext context) -> {
+            Objects.requireNonNull(jsonNode, "jsonNode");
+            Objects.requireNonNull(context, "context");
+
+            return TestPluginAliasSet.parse(
+                jsonNode.stringOrFail()
+            );
+        };
     }
 
     static {
@@ -1985,11 +1991,6 @@ public final class PluginAliasSetTest implements PluginAliasSetLikeTesting<Strin
 
     @Override
     public void testMarshallUnmarshallTwice() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public void testUnmarshallNullFails() {
         throw new UnsupportedOperationException();
     }
 

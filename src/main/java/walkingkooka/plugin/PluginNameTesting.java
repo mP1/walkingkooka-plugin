@@ -27,11 +27,13 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 public interface PluginNameTesting<N extends PluginNameLike<N>> extends NameTesting2<N, N>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<N, JsonNodeMarshallContext>, N, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<N>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<N, JsonNodeUnmarshallContext>, N, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<N, JsonNodeMarshallUnmarshallContext>,
     HasUrlFragmentTesting {
 

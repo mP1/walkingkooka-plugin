@@ -21,19 +21,19 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.naming.NameTesting2;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.CaseSensitivity;
-import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 final public class PluginProviderNameTest implements PublicClassTesting<PluginProviderName>,
     NameTesting2<PluginProviderName, PluginProviderName>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<PluginProviderName, JsonNodeMarshallContext>, PluginProviderName, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<PluginProviderName>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<PluginProviderName, JsonNodeUnmarshallContext>, PluginProviderName, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<PluginProviderName, JsonNodeMarshallUnmarshallContext> {
 
     // Comparator ......................................................................................................
@@ -101,14 +101,13 @@ final public class PluginProviderNameTest implements PublicClassTesting<PluginPr
     // Json.............................................................................................................
 
     @Override
-    public PluginProviderName unmarshall(final JsonNode from,
-                                         final JsonNodeUnmarshallContext context) {
-        return PluginProviderName.unmarshall(from, context);
+    public JsonNodeMarshaller<PluginProviderName, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final PluginProviderName pluginProviderName, final JsonNodeMarshallContext context) -> context.marshall(pluginProviderName);
     }
 
     @Override
-    public JsonNodeMarshaller<PluginProviderName, JsonNodeMarshallContext> createJsonMarshaller() {
-        return (final PluginProviderName pluginProviderName, final JsonNodeMarshallContext context) -> context.marshall(pluginProviderName);
+    public JsonNodeUnmarshaller<PluginProviderName, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return PluginProviderName::unmarshall;
     }
 
     @Override
