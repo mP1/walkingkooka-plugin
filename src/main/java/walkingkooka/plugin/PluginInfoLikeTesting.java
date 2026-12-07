@@ -151,7 +151,7 @@ public interface PluginInfoLikeTesting<I extends PluginInfoLike<I, N>, N extends
     // Json.............................................................................................................
 
     @Override
-    default JsonNodeMarshaller<I, JsonNodeMarshallContext> createJsonMarshaller() {
+    default JsonNodeMarshaller<I, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final I pluginInfoLike, final JsonNodeMarshallContext context) -> context.marshall(pluginInfoLike);
     }
 

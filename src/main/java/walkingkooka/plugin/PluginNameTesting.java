@@ -102,7 +102,7 @@ public interface PluginNameTesting<N extends PluginNameLike<N>> extends NameTest
     // Json.............................................................................................................
 
     @Override
-    default JsonNodeMarshaller<N, JsonNodeMarshallContext> createJsonMarshaller() {
+    default JsonNodeMarshaller<N, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final N pluginName, final JsonNodeMarshallContext context) -> context.marshall(pluginName);
     }
 

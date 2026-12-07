@@ -93,7 +93,7 @@ public interface PluginInfoSetLikeTesting<N extends Name & Comparable<N>,
     // json.............................................................................................................
 
     @Override
-    default JsonNodeMarshaller<IS, JsonNodeMarshallContext> createJsonMarshaller() {
+    default JsonNodeMarshaller<IS, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final IS pluginInfoSetLike, final JsonNodeMarshallContext context) -> context.marshall(pluginInfoSetLike);
     }
 

@@ -101,7 +101,7 @@ final public class PluginProviderNameTest implements PublicClassTesting<PluginPr
     // Json.............................................................................................................
 
     @Override
-    public JsonNodeMarshaller<PluginProviderName, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<PluginProviderName, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final PluginProviderName pluginProviderName, final JsonNodeMarshallContext context) -> context.marshall(pluginProviderName);
     }
 
