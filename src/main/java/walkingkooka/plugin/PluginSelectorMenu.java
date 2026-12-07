@@ -117,14 +117,16 @@ public final class PluginSelectorMenu<S extends PluginSelectorLike<N>, N extends
 
     // json.............................................................................................................
 
-    public static <S extends PluginSelectorLike<N>, N extends Name & Comparable<N>> PluginSelectorMenu<S, N> unmarshall(final JsonNode node,
+    public static <S extends PluginSelectorLike<N>, N extends Name & Comparable<N>> PluginSelectorMenu<S, N> unmarshall(final JsonNode jsonNode,
                                                                                                                         final JsonNodeUnmarshallContext context,
                                                                                                                         final Class<S> pluginSelectorType) {
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
+
         String label = null;
         S selector = null;
 
-
-        for (final JsonNode child : node.objectOrFail().children()) {
+        for (final JsonNode child : jsonNode.objectOrFail().children()) {
             final JsonPropertyName name = child.name();
             switch (name.value()) {
                 case LABEL_PROPERTY_STRING:
@@ -140,16 +142,16 @@ public final class PluginSelectorMenu<S extends PluginSelectorLike<N>, N extends
                     );
                     break;
                 default:
-                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, node);
+                    JsonNodeUnmarshallContext.unknownPropertyPresent(name, jsonNode);
                     break;
             }
         }
 
         if (null == label) {
-            JsonNodeUnmarshallContext.missingProperty(LABEL_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(LABEL_PROPERTY, jsonNode);
         }
         if (null == selector) {
-            JsonNodeUnmarshallContext.missingProperty(SELECTOR_PROPERTY, node);
+            JsonNodeUnmarshallContext.missingProperty(SELECTOR_PROPERTY, jsonNode);
         }
         return with(
             label,
