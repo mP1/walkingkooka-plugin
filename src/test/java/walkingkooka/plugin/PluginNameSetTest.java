@@ -261,7 +261,7 @@ public final class PluginNameSetTest implements ImmutableSortedSetTesting<Plugin
     }
 
     @Override
-    public PluginNameSet createJsonMarshallable() {
+    public PluginNameSet createJsonNodeMarshallable() {
         return this.createSet();
     }
 
