@@ -470,7 +470,7 @@ public interface PluginAliasSetLikeTesting<N extends Name & Comparable<N>,
 
 
     @Override
-    default JsonNodeMarshaller<AS, JsonNodeMarshallContext> createJsonMarshaller() {
+    default JsonNodeMarshaller<AS, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final AS aliasSet, final JsonNodeMarshallContext context) -> {
             Objects.requireNonNull(context, "context");
             return context.marshall(aliasSet);

@@ -273,7 +273,7 @@ public interface PluginSelectorTokenLikeTesting<T extends PluginSelectorTokenLik
     }
 
     @Override
-    default JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonMarshaller() {
+    default JsonNodeMarshaller<T, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final T pluginSelectorTokenLike, final JsonNodeMarshallContext context) -> pluginSelectorTokenLike.marshall(context);
     }
 
