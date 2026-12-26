@@ -36,7 +36,7 @@ public interface Provider {
     default void parameterCountCheck(final List<?> values,
                                      final int expected) {
         if (expected != values.size()) {
-            throw new IllegalArgumentException("Expected " + expected + " values got " + values.size() + " " + values);
+            throw new IllegalArgumentException("Invalid parameter count " + values.size() + " != " + expected);
         }
     }
 }
